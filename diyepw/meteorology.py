@@ -46,6 +46,14 @@ class Meteorology:
         self._elevation = None
         self._comment = None
         self._observations = None
+        self._amy_comment = 'COMMENTS 2, TMY3 data from energyplus.net/weather supplemented with NOAA ISD Lite data from https://www1.ncdc.noaa.gov/pub/data/noaa/isd-lite/ for an actual meteorological year (AMY)'
+
+    @property
+    def amy_comment(self):
+        return self._amy_comment
+    @amy_comment.setter
+    def amy_comment(self, comment:str):
+        self._amy_comment = comment
 
     @property
     def station_number(self):
@@ -175,8 +183,7 @@ class Meteorology:
                 self._comment,
                 os.linesep,
 
-                'COMMENTS 2, TMY3 data from energyplus.net/weather supplemented with NOAA ISD Lite data from ' +
-                'https://www1.ncdc.noaa.gov/pub/data/noaa/isd-lite/ for an actual meteorological year (AMY)',
+                self._amy_comment,
                 os.linesep,
                 'DATA PERIODS,1,1,Data,' + first_day_of_week + ', 1/1, 12/31',
                 os.linesep

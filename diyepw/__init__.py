@@ -7,4 +7,5 @@ from .get_wmo_station_location import get_wmo_station_location
 from .get_noaa_isd_lite_file import get_noaa_isd_lite_file
 from .get_tmy_epw_file import get_tmy_epw_file
 from .create_amy_epw_file import create_amy_epw_file
+from .create_amy_epw_file_from_comstock import create_amy_epw_file_from_comstock
 from .exceptions import DownloadNotAllowedError
